@@ -209,6 +209,10 @@ detail and optional udev rules that create stable names like:
 /dev/pico-com0com-cdc0-pair-cdc1
 ```
 
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
 ## Acknowledgement
 
 Code in this repo was co-designed with OpenAI Codex.
