@@ -1,0 +1,24 @@
+# Optional Linux udev names for Pico Hardware COM0COM.
+#
+# Install with:
+#   sudo cp udev/99-pico-com0com.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+#
+# These rules create stable, self-describing links for the default 4xCDC build:
+#   /dev/pico-com0com-cdc0-pair-cdc1
+#   /dev/pico-com0com-cdc1-pair-cdc0
+#   /dev/pico-com0com-cdc2-pair-cdc3
+#   /dev/pico-com0com-cdc3-pair-cdc2
+#
+# Linux cdc_acm logs interface numbers as :1.0, :1.2, :1.4, :1.6.
+# Those are the CDC control interfaces for CDC0, CDC1, CDC2, CDC3.
+
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4014", ATTRS{bInterfaceNumber}=="00", SYMLINK+="pico-com0com-cdc0-pair-cdc1"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4014", ATTRS{bInterfaceNumber}=="02", SYMLINK+="pico-com0com-cdc1-pair-cdc0"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4014", ATTRS{bInterfaceNumber}=="04", SYMLINK+="pico-com0com-cdc2-pair-cdc3"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4014", ATTRS{bInterfaceNumber}=="06", SYMLINK+="pico-com0com-cdc3-pair-cdc2"
+
+# Default 2xCDC build, if COM0COM_CDC_COUNT=2 is used.
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4012", ATTRS{bInterfaceNumber}=="00", SYMLINK+="pico-com0com-cdc0-pair-cdc1"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4012", ATTRS{bInterfaceNumber}=="02", SYMLINK+="pico-com0com-cdc1-pair-cdc0"
